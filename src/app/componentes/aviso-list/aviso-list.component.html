@@ -1,0 +1,22 @@
+<ion-list>
+  <ion-item *ngFor="let aviso of avisos">
+
+    <ion-avatar slot="start" *ngIf="aviso.imagen">
+      <img [src]="aviso.imagen" />
+    </ion-avatar>
+
+    <ion-label>
+      <h2>{{ aviso.titulo }}</h2>
+      <p>{{ aviso.descripcion }}</p>
+      <small>{{ aviso.fecha | date:'short' }}</small>
+    </ion-label>
+
+  <ion-button 
+    fill="clear"
+    color="danger"
+    (click)="confirmarEliminar(aviso.id)">
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+  </ion-button>
+
+  </ion-item>
+</ion-list>

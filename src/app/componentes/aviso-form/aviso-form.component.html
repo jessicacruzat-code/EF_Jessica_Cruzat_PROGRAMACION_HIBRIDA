@@ -1,0 +1,52 @@
+<form #f="ngForm" (ngSubmit)="onClick(f)"> 
+
+  <ion-item>
+    <ion-input
+      placeholder="Título del aviso"
+      [(ngModel)]="titulo"
+      name="titulo"
+      required
+      minlength="5"
+    ></ion-input>
+  </ion-item>
+
+  <div class="error"
+       *ngIf="(f.submitted || titulo.length > 0) && titulo.length < 5">
+    El título debe tener al menos <b>5 caracteres</b>.
+  </div>
+
+  <ion-item>
+    <ion-button expand="block" color="dark" (click)="tomarFoto()">
+      <ion-icon name="camera-outline"></ion-icon>
+      Fotografía
+    </ion-button>
+  </ion-item>
+
+  <div class="error" *ngIf="f.submitted && !imagen">
+    Debe tomar una fotografía para continuar.
+  </div>
+
+  <div *ngIf="imagen" style="text-align:center; margin-top:10px;">
+    <img [src]="imagen" style="width:150px; border-radius:8px;" />
+  </div>
+
+  <ion-item>
+    <ion-textarea
+      placeholder="Descripción del aviso"
+      [(ngModel)]="descripcion"
+      name="descripcion"
+      required
+      minlength="20"
+    ></ion-textarea>
+  </ion-item>
+
+    <div class="error"
+       *ngIf="(f.submitted || descripcion.length > 0) && descripcion.length < 20">
+    La descripción debe tener al menos <b>20 caracteres</b>.
+  </div>
+
+  <ion-button expand="full" type="submit" color="primary">
+    Guardar Aviso
+  </ion-button>
+
+</form>
